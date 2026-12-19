@@ -1,0 +1,4 @@
+*	text=auto
+*.md	text		eol=lf		diff=markdown
+*.sh	text		eol=lf		diff=bash
+vimrc	text		eol=lf

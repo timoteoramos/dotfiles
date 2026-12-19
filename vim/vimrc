@@ -1,0 +1,180 @@
+" Gerenal options
+set cursorcolumn
+set cursorline
+set hidden
+set hlsearch
+set ignorecase
+set mouse=n
+set nocompatible
+set nowrap
+set number
+set showcmd
+set showmatch
+set showmode
+set smartcase
+set splitbelow
+set splitright
+filetype on
+filetype plugin on
+syntax on
+
+nnoremap <C-J> <C-W><C-J>
+nnoremap <C-K> <C-W><C-K>
+nnoremap <C-L> <C-W><C-L>
+nnoremap <C-H> <C-W><C-H>
+
+nnoremap <silent> <S-h> :bprevious<CR>
+nnoremap <silent> <S-j> :bfirst<CR>
+nnoremap <silent> <S-k> :blast<CR>
+nnoremap <silent> <S-l> :bnext<CR>
+
+" vim-which-key
+let g:mapleader = "\<Space>"
+let g:maplocalleader = ','
+set timeoutlen=500
+nnoremap <silent> <leader> :WhichKey '<Space>'<CR>
+nnoremap <silent> <leader> :<c-u>WhichKey '<Space>'<CR>
+nnoremap <silent> <localleader> :<c-u>WhichKey  ','<CR>
+
+
+let g:which_key_map = {}
+
+nnoremap <leader>. :FloatermNew --name=nnn nnn<CR>
+let g:which_key_map['.'] = 'nnn'
+
+let g:which_key_map['b'] = {
+      \ 'name' : '+buffer' ,
+      \ 'b' : [":ls", "list-buffers"],
+      \ 'D' : [":bd!", "close-buffer-force"],
+      \ 'd' : [":bd", "close-buffer"],
+      \ 'f' : ['Buffers', 'fzf-buffers'],
+      \ 'h' : ['<S-h>', "buffer-previous"],
+      \ 'j' : ['<S-j>', "buffer-first"],
+      \ 'k' : ['<S-k>', "buffer-last"],
+      \ 'l' : ['<S-l>', "buffer-next"],
+      \ }
+
+let g:which_key_map['f'] = {
+      \ 'name' : '+files' ,
+      \ 'f' : ['Files', 'fzf-files'],
+      \ 'o' : [':FloatermNew --name=nnn nnn', 'open'],
+      \ 's' : ['Rg', 'fzf-search'],
+      \ }
+
+let g:which_key_map['g'] = {
+      \ 'name' : '+git' ,
+      \ '.' : ['Git', 'git'],
+      \ 'b' : [':Git blame', 'git-blame'],
+      \ 'c' : [':Git commit', 'git-commit'],
+      \ 'D' : ['Gdiffsplit', 'git-diff-split'],
+      \ 'd' : [':Git diff', 'git-diff'],
+      \ 'f' : ['GFiles', 'fzf-git'],
+      \ 'G' : [':Git diff', 'git-diff-tool'],
+      \ 'g' : [':FloatermNew --name=lazygit lazygit', 'lazygit'],
+      \ 'l' : [':Git log', 'git-log'],
+      \ 'm' : [':Git mergetool', 'git-merge-tool'],
+      \ }
+
+let g:which_key_map['q'] = {
+      \ 'name' : '+quit' ,
+      \ '!' : [':qa!', 'quit-all-force'],
+      \ 'q' : [':qa', 'quit-all'],
+      \ }
+
+let g:which_key_map['t'] = {
+      \ 'name' : '+terminal' ,
+      \ 'c' : ['<F6>', 'floaterm-toggle-cwd'],
+      \ 'h' : ['<F8>', 'floaterm-prev'],
+      \ 'l' : ['<F9>', 'floaterm-next'],
+      \ 'n' : ['<F7>', 'floaterm-new'],
+      \ 't' : ['<F12>', 'floaterm-toggle'],
+      \ }
+
+let g:which_key_map['v'] = {
+      \ 'name' : '+vim' ,
+      \ 'e' : [':e $MYVIMRC', 'edit-vimrc'],
+      \ 'o' : [':normal gf', 'open-file-under-cursor'],
+      \ 'r' : [':so $MYVIMRC', 'reload-vimrc'],
+      \ }
+
+let g:which_key_map['w'] = {
+      \ 'name' : '+windows' ,
+      \ '-' : ['<C-W>s'     , 'split-window-below']    ,
+      \ '2' : ['<C-W>v'     , 'layout-double-columns'] ,
+      \ '=' : ['<C-W>='     , 'balance-window']        ,
+      \ '|' : ['<C-W>v'     , 'split-window-right']    ,
+      \ 'd' : ['<C-W>c'     , 'delete-window']         ,
+      \ 'H' : ['<C-W>5<'    , 'expand-window-left']    ,
+      \ 'h' : ['<C-H>'      , 'window-left']           ,
+      \ 'J' : [':resize +5' , 'expand-window-below']   ,
+      \ 'j' : ['<C-J>'      , 'window-below']          ,
+      \ 'K' : [':resize -5' , 'expand-window-up']      ,
+      \ 'k' : ['<C-K>'     , 'window-up']             ,
+      \ 'L' : ['<C-W>5>'    , 'expand-window-right']   ,
+      \ 'l' : ['<C-L>'      , 'window-right']          ,
+      \ 'o' : ['<C-W>w'     , 'other-window']          ,
+      \ 's' : ['<C-W>s'     , 'split-window-below']    ,
+      \ 'v' : ['<C-W>v'     , 'split-window-below']    ,
+      \ 'w' : ['Windows'    , 'fzf-window']            ,
+      \ }
+
+call which_key#register('<Space>', "g:which_key_map")
+
+" Airline
+let g:airline#extensions#tabline#enabled = 1
+let g:airline#extensions#tabline#formatter = "unique_tail"
+let g:airline_powerline_fonts = 1
+
+" Catppuccin
+set termguicolors
+colorscheme catppuccin_macchiato
+let g:airline_theme = "catppuccin_macchiato"
+
+" fzf.vim
+nmap <leader><tab> <plug>(fzf-maps-n)
+xmap <leader><tab> <plug>(fzf-maps-x)
+omap <leader><tab> <plug>(fzf-maps-o)
+imap <c-x><c-k> <plug>(fzf-complete-word)
+imap <c-x><c-f> <plug>(fzf-complete-path)
+imap <c-x><c-l> <plug>(fzf-complete-line)
+
+" ALE
+let g:airline#extensions#ale#enabled = 1
+
+" Floaterm
+let g:floaterm_opener = "edit"
+let g:floaterm_title = "floaterm: $3 ($1/$2)"
+let g:floaterm_height = 0.8
+let g:floaterm_width = 0.8
+
+function! s:get_dir(path) abort
+    if isdirectory(a:path)
+      let dir = fnamemodify(a:path, ':p')
+    elseif filereadable(a:path)
+      let dir = fnamemodify(a:path, ':p:h')
+    else
+      let dir = fnamemodify(getcwd(), ':p')
+    endif
+    let dir = fnamemodify(dir, ':~')
+    let dir = escape(dir, ' %#|"')
+    return dir
+endfunction
+
+nnoremap <silent><expr> <F6> g:floaterm#buflist#curr() == -1 ?
+      \   ':<c-u>FloatermNew --name=terminal --cwd=<C-R>=<sid>get_dir(expand("%"))<CR><CR>'
+      \ : ':<c-u>FloatermToggle<CR>'
+
+tnoremap <silent> <F6>  <C-\><C-n>:<c-u>FloatermToggle<cr>
+nnoremap   <silent>   <F7>    :FloatermNew --name=shell<CR>
+tnoremap   <silent>   <F7>    <C-\><C-n>:FloatermNew --name=shell<CR>
+nnoremap   <silent>   <F8>    :FloatermPrev<CR>
+tnoremap   <silent>   <F8>    <C-\><C-n>:FloatermPrev<CR>
+nnoremap   <silent>   <F9>    :FloatermNext<CR>
+tnoremap   <silent>   <F9>    <C-\><C-n>:FloatermNext<CR>
+nnoremap   <silent>   <F12>   :FloatermToggle<CR>
+tnoremap   <silent>   <F12>   <C-\><C-n>:FloatermToggle<CR>
+
+" vim-devicons
+set encoding=UTF-8
+
+
