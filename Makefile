@@ -19,7 +19,7 @@ nodejs:
 	npm config set prefix '~/.local/'
 
 test-fonts:
-	curl "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/refs/heads/master/bin/scripts/test-fonts.sh" | sh -
+	curl "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/refs/heads/master/bin/scripts/test-fonts.sh" | bash -
 
 vim:
 	rm -f ~/.vimrc
