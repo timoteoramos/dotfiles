@@ -24,7 +24,6 @@ test-fonts:
 vim:
 	rm -f ~/.vimrc
 	ln -s $(shell pwd)/vim/vimrc ~/.vimrc
-	mkdir -p ~/.vim/pack/{dev,ui,utils}/{start,opt}
 	if test -d ~/.vim/pack/dev/start/ale; then git -C ~/.vim/pack/dev/start/ale pull; else git clone https://github.com/dense-analysis/ale.git ~/.vim/pack/dev/start/ale; fi
 	if test -d ~/.vim/pack/dev/start/vim-fugitive; then git -C ~/.vim/pack/dev/start/vim-fugitive pull; else git clone https://github.com/tpope/vim-fugitive.git ~/.vim/pack/dev/start/vim-fugitive; fi
 	if test -d ~/.vim/pack/ui/start/catppuccin; then git -C ~/.vim/pack/ui/start/catppuccin pull; else git clone https://github.com/catppuccin/vim.git ~/.vim/pack/ui/start/catppuccin; fi
